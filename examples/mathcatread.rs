@@ -45,9 +45,9 @@ fn main() {
             set_preference("NavMode", env("NAVMODE", "Enhanced")).unwrap();
             set_preference("NavVerbosity", env("NAVVERB", "Medium")).unwrap();
             set_preference("AutoZoomOut", env("AUTOZOOM", "True")).unwrap();
-            if let Err(e) = set_mathml(line.clone()) { println!("ERROR: {e:#}"); continue; }
+            if let Err(e) = set_mathml(line.clone()) { println!("ERROR: {}", format!("{e:#}").replace('\n', " ")); continue; }
             let steps: Vec<String> = nav.split_whitespace().map(|c| {
-                format!("{c}: {}", do_navigate_command(c).unwrap_or_else(|e| format!("ERROR: {e:#}")))
+                format!("{c}: {}", do_navigate_command(c).unwrap_or_else(|e| format!("ERROR: {}", format!("{e:#}").replace('\n', " "))))
             }).collect();
             println!("{}", steps.join(" | "));
             continue;
@@ -70,12 +70,12 @@ fn main() {
                     }).collect();
                     println!("{b}\t{}", dots.join("-"));
                 }
-                Err(e) => println!("ERROR: {e:#}"),
+                Err(e) => println!("ERROR: {}", format!("{e:#}").replace('\n', " ")),
             }
             continue;
         }
         if env("CANON","")=="1" { println!("{}", set_mathml(line.clone()).unwrap_or_default()); continue; }
         let out = set_mathml(line).and_then(|_| if env("OVERVIEW","")=="1" { get_overview_text() } else { get_spoken_text() });
-        println!("{}", out.unwrap_or_else(|e| format!("ERROR: {e:#}")));
+        println!("{}", out.unwrap_or_else(|e| format!("ERROR: {}", format!("{e:#}").replace('\n', " "))));
     }
 }
