@@ -215,3 +215,9 @@ ltximg
 dvisvgm
 preview
 pdfcrop
+docmute
+keytheorems
+tkz-base
+tkz-elements
+tkz-euclide
+tkz-fn
